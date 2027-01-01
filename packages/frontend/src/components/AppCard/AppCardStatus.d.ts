@@ -1,5 +1,6 @@
 import React from 'react';
 import { SandboxStatus } from '../SandboxdApi';
+
 interface AppCardStatusProps {
     status: SandboxStatus;
 }

@@ -7,31 +7,29 @@
  */
 
 import React, { useState, useCallback } from 'react';
-import {
-  Card,
-  CardHeader,
-  CardContent,
-  Button,
-  Typography,
-  Box,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Paper,
-  CircularProgress,
-  Snackbar,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogContentText,
-  DialogTitle,
-  TextField,
-  Chip,
-  Divider,
-} from '@mui/material';
+import Card from '@mui/material/Card';
+import CardHeader from '@mui/material/CardHeader';
+import CardContent from '@mui/material/CardContent';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
+import Table from '@mui/material/Table';
+import TableBody from '@mui/material/TableBody';
+import TableCell from '@mui/material/TableCell';
+import TableContainer from '@mui/material/TableContainer';
+import TableHead from '@mui/material/TableHead';
+import TableRow from '@mui/material/TableRow';
+import Paper from '@mui/material/Paper';
+import CircularProgress from '@mui/material/CircularProgress';
+import Snackbar from '@mui/material/Snackbar';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogContentText from '@mui/material/DialogContentText';
+import DialogTitle from '@mui/material/DialogTitle';
+import TextField from '@mui/material/TextField';
+import Chip from '@mui/material/Chip';
+import Divider from '@mui/material/Divider';
 import {
   Create as CreateIcon,
   Delete as DeleteIcon,
@@ -245,6 +243,30 @@ export const ApiKeyManagementPanel: React.FC = () => {
     return key.slice(0, 4) + '•'.repeat(Math.min(4, key.length - 4));
   };
 
+  const renderApiKeyStatus = () => {
+    if (apiKeyLoading) {
+      return <CircularProgress size={16} />;
+    }
+    if (!apiKey) {
+      return <Chip label="No token" size="small" />;
+    }
+    return (
+      <>
+        <code style={{ fontFamily: 'monospace' }}>
+          {maskApiKey(apiKey)}
+        </code>
+        <Button size="small" onClick={() => toggleKeyVisibility('current')}>
+          {revealedKeys.has('current') ? <VisibilityOffIcon fontSize="small" /> : <VisibilityIcon fontSize="small" />}
+        </Button>
+        {revealedKeys.has('current') && (
+          <Typography variant="body2" style={{ fontFamily: 'monospace', marginLeft: 4 }}>
+            {apiKey}
+          </Typography>
+        )}
+      </>
+    );
+  };
+
   return (
     <Card>
       <CardHeader
@@ -296,25 +318,7 @@ export const ApiKeyManagementPanel: React.FC = () => {
                 API Key:
               </Typography>
               <Typography variant="body2">
-                {apiKeyLoading ? (
-                  <CircularProgress size={16} />
-                ) : apiKey ? (
-                  <>
-                    <code style={{ fontFamily: 'monospace' }}>
-                      {maskApiKey(apiKey)}
-                    </code>
-                    <Button size="small" onClick={() => toggleKeyVisibility('current')}>
-                      {revealedKeys.has('current') ? <VisibilityOffIcon fontSize="small" /> : <VisibilityIcon fontSize="small" />}
-                    </Button>
-                    {revealedKeys.has('current') && (
-                      <Typography variant="body2" style={{ fontFamily: 'monospace', marginLeft: 4 }}>
-                        {apiKey}
-                      </Typography>
-                    )}
-                  </>
-                ) : (
-                  <Chip label="No token" size="small" />
-                )}
+                {renderApiKeyStatus()}
               </Typography>
             </Box>
           </Box>

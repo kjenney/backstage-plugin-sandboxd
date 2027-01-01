@@ -1,4 +1,0 @@
-{
-  "extends": "@backstage/cli/config/.eslintrc.js",
-  "rules": {}
-}

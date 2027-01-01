@@ -6,6 +6,7 @@
  * detected, a sandbox is created via the sandboxd control-plane API.
  */
 import { Config } from '@backstage/config';
+
 interface ProvisionedEntity {
     entityName: string;
     lastProvisionedAt: number;

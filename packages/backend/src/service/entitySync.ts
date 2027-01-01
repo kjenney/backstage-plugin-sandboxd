@@ -84,7 +84,7 @@ async function fetchSandboxdApps(
     'Content-Type': 'application/json',
   };
   if (token) {
-    headers['Authorization'] = `Bearer ${token}`;
+    headers.Authorization = `Bearer ${token}`;
   }
 
   const res = await fetch(`${baseUrl}/v1/apps`, { headers });
@@ -141,8 +141,8 @@ function buildEntity(
     metadata: {
       name: entityName,
       description:
-        `Auto-generated Backstage entity for sandboxd app "${app.name}"` +
-        (presetName ? ` (preset: ${presetName})` : ''),
+        `Auto-generated Backstage entity for sandboxd app "${app.name}"${ 
+        presetName ? ` (preset: ${presetName})` : ''}`,
       annotations,
       labels: {
         'sandboxd-backstage': 'true',
@@ -509,7 +509,7 @@ export function createEntityEndpoint(
         'Content-Type': 'application/json',
       };
       if (cfg.token) {
-        headers['Authorization'] = `Bearer ${cfg.token}`;
+        headers.Authorization = `Bearer ${cfg.token}`;
       }
 
       const appRes = await fetch(`${cfg.baseUrl}/v1/apps/${appId}`, {

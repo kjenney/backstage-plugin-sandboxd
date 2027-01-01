@@ -1,5 +1,9 @@
 import React, { useEffect, useRef, useCallback } from 'react';
-import { Paper, Typography, Box, CircularProgress, Button } from '@mui/material';
+import Paper from '@mui/material/Paper';
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
+import CircularProgress from '@mui/material/CircularProgress';
+import Button from '@mui/material/Button';
 import { Refresh as RefreshIcon } from '@mui/icons-material';
 import { Terminal as XTerm } from 'xterm';
 import { FitAddon } from 'xterm-addon-fit';
@@ -62,7 +66,9 @@ export const Terminal: React.FC = () => {
 
   // Initialize xterm
   useEffect(() => {
-    if (!containerRef.current) return;
+    if (!containerRef.current) {
+      return undefined;
+    }
 
     const term = new XTerm({
       cursorBlink: true,

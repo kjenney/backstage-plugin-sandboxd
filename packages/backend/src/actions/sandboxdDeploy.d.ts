@@ -19,6 +19,7 @@
  * The action returns the app ID and entity reference as output.
  */
 import { JsonObject } from '@backstage/types';
+
 export declare const sandboxdDeployAction: import("@backstage/plugin-scaffolder-node").TemplateAction<JsonObject & {
     name: string;
     presetId?: string | undefined;

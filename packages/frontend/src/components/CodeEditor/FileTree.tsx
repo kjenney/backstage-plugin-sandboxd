@@ -1,13 +1,12 @@
 import React from 'react';
-import {
-  List,
-  ListItem,
-  ListItemIcon,
-  ListItemText,
-  Collapse,
-  Typography,
-  CircularProgress,
-} from '@mui/material';
+import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import ListItemText from '@mui/material/ListItemText';
+import Collapse from '@mui/material/Collapse';
+import Typography from '@mui/material/Typography';
+import CircularProgress from '@mui/material/CircularProgress';
+import Box from '@mui/material/Box';
 import {
   Folder as FolderIcon,
   InsertDriveFile as FileIcon,
@@ -62,13 +61,12 @@ const FileTreeNode: React.FC<{
         style={{ paddingLeft: depth * 16 }}
       >
         <ListItemIcon style={{ minWidth: 24 }}>
-          {node.isDirectory ? (
-            isExpanded ? (
+          {node.isDirectory &&
+            (isExpanded ? (
               <ChevronDownIcon fontSize="small" />
             ) : (
               <ChevronRightIcon fontSize="small" />
-            )
-          ) : null}
+            ))}
         </ListItemIcon>
         <ListItemIcon style={{ minWidth: 24 }}>
           {node.isDirectory ? (
@@ -147,5 +145,3 @@ export const FileTree: React.FC<FileTreeProps> = ({
     </List>
   );
 };
-
-import { Box } from '@mui/material';

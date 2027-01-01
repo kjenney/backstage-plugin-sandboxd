@@ -1,16 +1,14 @@
 import React from 'react';
-import {
-  Card,
-  CardHeader,
-  CardContent,
-  Divider,
-  Typography,
-  Button,
-  Chip,
-  Box,
-  Tooltip,
-  CircularProgress,
-} from '@mui/material';
+import Card from '@mui/material/Card';
+import CardHeader from '@mui/material/CardHeader';
+import CardContent from '@mui/material/CardContent';
+import Divider from '@mui/material/Divider';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import Chip from '@mui/material/Chip';
+import Box from '@mui/material/Box';
+import Tooltip from '@mui/material/Tooltip';
+import CircularProgress from '@mui/material/CircularProgress';
 import {
   Launch as OpenInNewIcon,
   Storage as AppIcon,
@@ -69,6 +67,10 @@ export const AppStoreCard: React.FC = () => {
 
   const [actionLoading, setActionLoading] = React.useState<string | null>(null);
 
+  // Get auth-gated preview URL from the backend. Called unconditionally
+  // (before the early return below) so the hook order stays stable.
+  const { value: gatedPreviewUrl } = useSandboxdPreviewUrl(config.appId || '');
+
   // If the entity doesn't have sandboxd enabled, don't show the card
   if (!config.enabled && !config.appId) {
     return null;
@@ -101,11 +103,6 @@ export const AppStoreCard: React.FC = () => {
   };
 
   const status = app?.status || config.status;
-
-  // Get auth-gated preview URL from the backend
-  const { value: gatedPreviewUrl } = useSandboxdPreviewUrl(
-    config.appId || '',
-  );
 
   // Use the gated preview URL if available, fall back to the raw URL
   const effectivePreviewUrl = gatedPreviewUrl?.url || app?.previewUrl || config.previewUrl;

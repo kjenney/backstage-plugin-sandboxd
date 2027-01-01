@@ -428,7 +428,7 @@ export function createApiKeyHandlers(
         'Content-Type': 'application/json',
       };
       if (token) {
-        headers['Authorization'] = `Bearer ${token}`;
+        headers.Authorization = `Bearer ${token}`;
       }
 
       const res_ = await fetch(`${baseUrl}/v1/keys`, { headers });
@@ -476,7 +476,7 @@ export function createApiKeyHandlers(
         'Content-Type': 'application/json',
       };
       if (token) {
-        headers['Authorization'] = `Bearer ${token}`;
+        headers.Authorization = `Bearer ${token}`;
       }
 
       const body = JSON.stringify({ name, description, expiresAt });
@@ -531,7 +531,7 @@ export function createApiKeyHandlers(
         'Content-Type': 'application/json',
       };
       if (token) {
-        headers['Authorization'] = `Bearer ${token}`;
+        headers.Authorization = `Bearer ${token}`;
       }
 
       // First, revoke the old key
@@ -617,7 +617,7 @@ export function createApiKeyHandlers(
         'Content-Type': 'application/json',
       };
       if (token) {
-        headers['Authorization'] = `Bearer ${token}`;
+        headers.Authorization = `Bearer ${token}`;
       }
 
       const res_ = await fetch(
@@ -675,7 +675,8 @@ export function createTenantMiddleware(
 
   return async (req, res, next) => {
     if (!authConfig.multiTenant.enabled) {
-      return next();
+      next();
+      return;
     }
 
     try {

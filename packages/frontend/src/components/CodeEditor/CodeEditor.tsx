@@ -1,12 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  Paper,
-  Box,
-  Typography,
-  Button,
-  CircularProgress,
-  Toolbar,
-} from '@mui/material';
+import Paper from '@mui/material/Paper';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import CircularProgress from '@mui/material/CircularProgress';
+import Toolbar from '@mui/material/Toolbar';
 import { Save as SaveIcon } from '@mui/icons-material';
 import { useEntity } from '@backstage/plugin-catalog-react';
 import { EditorView, EditorState, basicSetup } from '@codemirror/basic-setup';
@@ -106,7 +104,9 @@ export const CodeEditor: React.FC = () => {
   /* ---------- CodeMirror setup ---------- */
 
   useEffect(() => {
-    if (!editorRef.current) return;
+    if (!editorRef.current) {
+      return undefined;
+    }
 
     const state = EditorState.create({
       doc: editorContent,
@@ -130,6 +130,10 @@ export const CodeEditor: React.FC = () => {
       view.destroy();
       viewRef.current = null;
     };
+    // The editor view is created once; `editorContent` is intentionally not
+    // a dependency — recreating the view on every keystroke would reset
+    // focus and the undo history.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Re-initialize editor when language changes (e.g. file switched)
@@ -148,6 +152,9 @@ export const CodeEditor: React.FC = () => {
       extensions,
     });
     viewRef.current.setState(newState);
+    // Re-initializes only when the selected file changes; `editorContent` is
+    // intentionally not a dependency so typing doesn't reset editor state.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedPath]);
 
   if (treeLoading) {

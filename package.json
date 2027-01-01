@@ -15,7 +15,7 @@
     "tsc": "tsc",
     "tsc:all": "tsc -b tsconfig.workspaces.json",
     "build": "backstage-cli package build",
-    "build:all": "backstage-cli package build --all",
+    "build:all": "npm run tsc && npm run build --workspace @internal/backstage-plugin-sandboxd-backend && npm run build --workspace @internal/backstage-plugin-sandboxd-frontend",
     "clean": "backstage-cli package clean",
     "test": "backstage-cli package test",
     "lint": "backstage-cli package lint",

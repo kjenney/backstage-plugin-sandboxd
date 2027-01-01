@@ -1,16 +1,14 @@
 import React, { useState, useCallback } from 'react';
-import {
-  Paper,
-  Typography,
-  TextField,
-  Button,
-  Box,
-  Grid,
-  CircularProgress,
-  Snackbar,
-  MenuItem,
-  Divider,
-} from '@mui/material';
+import Paper from '@mui/material/Paper';
+import Typography from '@mui/material/Typography';
+import TextField from '@mui/material/TextField';
+import Button from '@mui/material/Button';
+import Box from '@mui/material/Box';
+import Grid from '@mui/material/Grid';
+import CircularProgress from '@mui/material/CircularProgress';
+import Snackbar from '@mui/material/Snackbar';
+import MenuItem from '@mui/material/MenuItem';
+import Divider from '@mui/material/Divider';
 import { Alert } from '@mui/lab';
 import { Save as SaveIcon } from '@mui/icons-material';
 import { useEntity } from '@backstage/plugin-catalog-react';

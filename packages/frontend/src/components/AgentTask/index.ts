@@ -4,7 +4,7 @@ export {
   useGetAgentTask,
   useCancelAgentTask,
   useUndoAgentTask,
-  useAgentTaskStream,
+  createAgentTaskStream,
   type AgentTask,
   type AgentTaskStatus,
   type AgentTaskCreatePayload,

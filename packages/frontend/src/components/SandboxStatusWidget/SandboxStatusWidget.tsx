@@ -1,14 +1,12 @@
 import React, { useCallback, useState } from 'react';
-import {
-  Card,
-  CardContent,
-  Typography,
-  Chip,
-  Box,
-  Tooltip,
-  CircularProgress,
-  IconButton,
-} from '@mui/material';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
+import Chip from '@mui/material/Chip';
+import Box from '@mui/material/Box';
+import Tooltip from '@mui/material/Tooltip';
+import CircularProgress from '@mui/material/CircularProgress';
+import IconButton from '@mui/material/IconButton';
 import {
   FiberManualRecord as DotIcon,
   PlayArrow as PlayIcon,
@@ -30,6 +28,13 @@ const STATUS_CONFIG: Record<SandboxStatus, { label: string; color: string }> = {
   running:  { label: 'Running',  color: '#4caf50' },
   sleeping: { label: 'Sleeping', color: '#ff9800' },
   stopped:  { label: 'Stopped',  color: '#f44336' },
+};
+
+/** Quick-action button label per sandbox status. */
+const QUICK_ACTION_LABEL: Record<SandboxStatus, string> = {
+  running: 'Sleep',
+  sleeping: 'Wake',
+  stopped: 'Start',
 };
 
 /**
@@ -81,6 +86,19 @@ export const SandboxStatusWidget: React.FC = () => {
 
   const statusConfig =
     status !== 'not-configured' ? STATUS_CONFIG[status] : undefined;
+
+  const renderQuickActionIcon = () => {
+    if (actionLoading) {
+      return <CircularProgress size={16} />;
+    }
+    if (status === 'stopped') {
+      return <PlayIcon fontSize="small" />;
+    }
+    if (status === 'sleeping') {
+      return <WakeIcon fontSize="small" />;
+    }
+    return <SleepIcon fontSize="small" />;
+  };
 
   if (!enabled) {
     return (
@@ -152,7 +170,7 @@ export const SandboxStatusWidget: React.FC = () => {
     <Card
       variant="outlined"
       style={{
-        borderColor: statusConfig?.color + '44',
+        borderColor: `${statusConfig?.color  }44`,
       }}
     >
       <CardContent>
@@ -170,7 +188,7 @@ export const SandboxStatusWidget: React.FC = () => {
                 </span>
               }
               style={{
-                backgroundColor: statusConfig?.color + '22',
+                backgroundColor: `${statusConfig?.color  }22`,
                 border: `1px solid ${statusConfig?.color}44`,
                 color: statusConfig?.color,
                 fontWeight: 500,
@@ -186,15 +204,7 @@ export const SandboxStatusWidget: React.FC = () => {
           <Box display="flex" alignItems="center" style={{ gap: 4 }}>
             {/* Quick action button */}
             {status !== 'not-configured' && (
-              <Tooltip
-                title={
-                  status === 'stopped'
-                    ? 'Start'
-                    : status === 'sleeping'
-                    ? 'Wake'
-                    : 'Sleep'
-                }
-              >
+              <Tooltip title={QUICK_ACTION_LABEL[status]}>
                 <span>
                   <IconButton
                     size="small"
@@ -202,15 +212,7 @@ export const SandboxStatusWidget: React.FC = () => {
                     disabled={actionLoading}
                     color="primary"
                   >
-                    {actionLoading ? (
-                      <CircularProgress size={16} />
-                    ) : status === 'stopped' ? (
-                      <PlayIcon fontSize="small" />
-                    ) : status === 'sleeping' ? (
-                      <WakeIcon fontSize="small" />
-                    ) : (
-                      <SleepIcon fontSize="small" />
-                    )}
+                    {renderQuickActionIcon()}
                   </IconButton>
                 </span>
               </Tooltip>
