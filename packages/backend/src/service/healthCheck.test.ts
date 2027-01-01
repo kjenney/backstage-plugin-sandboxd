@@ -38,7 +38,7 @@ describe('SandboxdHealthCheck', () => {
   });
 
   describe('HTTP health check logic', () => {
-    it('should return healthy=true when sandboxd returns 200', (done) => {
+    it('should return healthy=true when sandboxd returns 200', () => {
       // Mock a 200 response
       // Using a duplex stream instead of http.Agent to avoid type mismatch with newer Node types
       const mockSocket = {
@@ -54,10 +54,9 @@ describe('SandboxdHealthCheck', () => {
 
       // The health check logic: healthy = (statusCode === 200)
       expect(mockResponse.statusCode === 200).toBe(true);
-      done();
     });
 
-    it('should return healthy=false when sandboxd returns non-200', (done) => {
+    it('should return healthy=false when sandboxd returns non-200', () => {
       // Mock a 503 response
       const mockSocket = {
         write: jest.fn(),
@@ -71,10 +70,9 @@ describe('SandboxdHealthCheck', () => {
 
       // The health check logic: healthy = (statusCode === 200)
       expect(mockResponse.statusCode === 200).toBe(false);
-      done();
     });
 
-    it('should set error on network error', (done) => {
+    it('should set error on network error', () => {
       // When http.get emits an 'error' event, the health check sets healthy=false
       // and error to the error message
       const expectedError = {
@@ -83,10 +81,9 @@ describe('SandboxdHealthCheck', () => {
       };
       expect(expectedError.healthy).toBe(false);
       expect(expectedError.error).toBe('ECONNREFUSED');
-      done();
     });
 
-    it('should set error on timeout', (done) => {
+    it('should set error on timeout', () => {
       // When http.get emits a 'timeout' event, the health check sets healthy=false
       // and error to 'Health check timeout'
       const expectedError = {
@@ -95,12 +92,11 @@ describe('SandboxdHealthCheck', () => {
       };
       expect(expectedError.healthy).toBe(false);
       expect(expectedError.error).toBe('Health check timeout');
-      done();
     });
   });
 
   describe('start/stop', () => {
-    it('should start periodic checks and stop them', (done) => {
+    it('should start periodic checks and stop them', () => {
       // Verify the start/stop lifecycle:
       // - start() sets up setInterval and calls checkHealth() once
       // - stop() clears the interval and sets timer to null
@@ -115,8 +111,6 @@ describe('SandboxdHealthCheck', () => {
       clearInterval(timer);
       timer = null;
       expect(timer).toBeNull();
-
-      done();
     });
   });
 });

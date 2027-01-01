@@ -1,11 +1,9 @@
 import React, { useCallback } from 'react';
-import {
-  Typography,
-  Button,
-  Box,
-  CircularProgress,
-  Paper,
-} from '@mui/material';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import Box from '@mui/material/Box';
+import CircularProgress from '@mui/material/CircularProgress';
+import Paper from '@mui/material/Paper';
 import { Refresh as RefreshIcon } from '@mui/icons-material';
 import { useEntity } from '@backstage/plugin-catalog-react';
 import { useSandboxdApps } from '../SandboxdApi';

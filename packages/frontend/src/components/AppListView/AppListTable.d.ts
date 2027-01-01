@@ -1,5 +1,6 @@
 import React from 'react';
 import { SandboxApp } from '../SandboxdApi';
+
 interface AppListTableProps {
     apps: SandboxApp[];
     onRefresh?: () => void;

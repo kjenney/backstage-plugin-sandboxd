@@ -99,9 +99,9 @@ export function createPreviewUrlHandler(
       'Content-Type': 'application/json',
     };
     if (resolved.apiKey) {
-      headers['Authorization'] = `Bearer ${resolved.apiKey}`;
+      headers.Authorization = `Bearer ${resolved.apiKey}`;
     } else if (token) {
-      headers['Authorization'] = `Bearer ${token}`;
+      headers.Authorization = `Bearer ${token}`;
     }
 
     const appRes = await fetch(`${baseUrl}/v1/apps/${appId}`, {
@@ -164,7 +164,8 @@ export function createPreviewSessionValidator(): express.RequestHandler {
     const isPreviewRequest = req.path === '/preview';
 
     if (!isPreviewRequest) {
-      return next();
+      next();
+      return;
     }
 
     const sessionId = req.query._bs_session as string | undefined;

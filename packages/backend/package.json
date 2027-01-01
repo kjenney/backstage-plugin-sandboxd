@@ -34,12 +34,16 @@
   },
   "dependencies": {
     "@backstage/backend-plugin-api": "^1.0.0",
+    "@backstage/catalog-client": "^1.5.2",
+    "@backstage/catalog-model": "^1.5.0",
     "@backstage/config": "^1.2.0",
+    "@backstage/core-plugin-api": "^1.9.3",
+    "@backstage/plugin-auth-node": "^0.7.0",
+    "@backstage/plugin-scaffolder-node": "^0.3.0",
+    "@backstage/types": "^1.2.0",
     "express": "^4.21.0",
     "express-promise-router": "^4.1.0",
     "node-fetch": "^2.7.0",
-    "@backstage/plugin-scaffolder-node": "^0.3.0",
-    "@backstage/catalog-client": "^1.5.2",
     "winston": "^3.11.0",
     "yn": "^4.0.0"
   },

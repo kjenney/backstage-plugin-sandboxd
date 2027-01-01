@@ -42,6 +42,11 @@ export interface AuthGatedPreviewUrl {
  */
 export function useSandboxdPreviewUrl(appId: string) {
   return useAsync(async () => {
+    if (!appId) {
+      // Nothing to fetch for an empty app id; keeps the hook safe to call
+      // unconditionally (e.g. before an early return in a card component).
+      return undefined;
+    }
     const res = await fetch(`${API_BASE}/apps/${appId}/preview-url`, {
       method: 'POST',
       headers: {

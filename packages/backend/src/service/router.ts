@@ -399,14 +399,14 @@ export async function createRouter(
         // Use per-user tenant token if available, fall back to shared token
         const authHeader = (req as any).sandboxdAuthHeader;
         if (authHeader) {
-          upstreamHeaders['Authorization'] = authHeader;
+          upstreamHeaders.Authorization = authHeader;
         } else if (token) {
-          upstreamHeaders['Authorization'] = `Bearer ${token}`;
+          upstreamHeaders.Authorization = `Bearer ${token}`;
         }
 
         // Remove hop-by-hop headers that shouldn't be forwarded
-        delete upstreamHeaders['host'];
-        delete upstreamHeaders['connection'];
+        delete upstreamHeaders.host;
+        delete upstreamHeaders.connection;
         delete upstreamHeaders['transfer-encoding'];
 
         const proxyReq = await fetch(targetUrl, {
@@ -455,12 +455,12 @@ export async function createRouter(
         }
 
         if (token) {
-          upstreamHeaders['Authorization'] = `Bearer ${token}`;
+          upstreamHeaders.Authorization = `Bearer ${token}`;
         }
 
         // Remove hop-by-hop headers that shouldn't be forwarded
-        delete upstreamHeaders['host'];
-        delete upstreamHeaders['connection'];
+        delete upstreamHeaders.host;
+        delete upstreamHeaders.connection;
         delete upstreamHeaders['transfer-encoding'];
 
         const proxyReq = await fetch(targetUrl, {
@@ -520,7 +520,7 @@ function createLifecycleHandler(
       };
 
       if (token) {
-        upstreamHeaders['Authorization'] = `Bearer ${token}`;
+        upstreamHeaders.Authorization = `Bearer ${token}`;
       }
 
       const proxyReq = await fetch(targetUrl, {
@@ -586,6 +586,10 @@ function createAgentCredentialHandler(
         targetPath = `agent/credentials/${provider}`;
         method = 'DELETE';
         break;
+      default:
+        targetPath = 'agent/credentials';
+        method = 'GET';
+        break;
     }
 
     const targetUrl = `${baseUrl}/v1/${targetPath}`;
@@ -598,7 +602,7 @@ function createAgentCredentialHandler(
       };
 
       if (token) {
-        upstreamHeaders['Authorization'] = `Bearer ${token}`;
+        upstreamHeaders.Authorization = `Bearer ${token}`;
       }
 
       const proxyReq = await fetch(targetUrl, {
@@ -675,6 +679,10 @@ function createAgentTaskHandler(
         targetPath = `entities/${entityName}/tasks/${taskId}/undo`;
         method = 'POST';
         break;
+      default:
+        targetPath = `entities/${entityName}/tasks`;
+        method = 'GET';
+        break;
     }
 
     const targetUrl = `${baseUrl}/v1/${targetPath}`;
@@ -687,7 +695,7 @@ function createAgentTaskHandler(
       };
 
       if (token) {
-        upstreamHeaders['Authorization'] = `Bearer ${token}`;
+        upstreamHeaders.Authorization = `Bearer ${token}`;
       }
 
       const proxyReq = await fetch(targetUrl, {
@@ -828,6 +836,10 @@ function createAppStoreHandler(
         targetPath = `apps/${appId}/detect`;
         method = 'GET';
         break;
+      default:
+        targetPath = 'apps';
+        method = 'GET';
+        break;
     }
 
     const targetUrl = `${baseUrl}/v1/${targetPath}`;
@@ -840,7 +852,7 @@ function createAppStoreHandler(
       };
 
       if (token) {
-        upstreamHeaders['Authorization'] = `Bearer ${token}`;
+        upstreamHeaders.Authorization = `Bearer ${token}`;
       }
 
       const proxyReq = await fetch(targetUrl, {

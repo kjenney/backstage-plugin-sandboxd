@@ -1,24 +1,38 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  Paper,
-  Typography,
-  Box,
-  Chip,
-  CircularProgress,
-  Button,
-  Divider,
-} from '@mui/material';
+import Paper from '@mui/material/Paper';
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
+import Chip from '@mui/material/Chip';
+import CircularProgress from '@mui/material/CircularProgress';
+import Button from '@mui/material/Button';
+import Divider from '@mui/material/Divider';
 import {
   Close as CloseIcon,
   PlayArrow as PlayArrowIcon,
 } from '@mui/icons-material';
 import { useEntity } from '@backstage/plugin-catalog-react';
 import {
-  useAgentTaskStream,
+  createAgentTaskStream,
   useGetAgentTask,
   AgentTaskEvent,
   AgentTask,
+  AgentTaskStatus,
 } from './AgentTaskApi';
+
+/**
+ * Chip color for a task status badge.
+ */
+function taskStatusColor(
+  status: AgentTaskStatus,
+): 'primary' | 'secondary' | 'default' {
+  if (status === 'running' || status === 'completed') {
+    return 'primary';
+  }
+  if (status === 'failed') {
+    return 'secondary';
+  }
+  return 'default';
+}
 
 /**
  * Real-time SSE progress display for an agent task.
@@ -87,7 +101,7 @@ export const AgentTaskProgress: React.FC<{ taskId: string }> = ({
   }, []);
 
   const connect = useCallback(() => {
-    const es = useAgentTaskStream(entityName, taskId, handleEvent, handleError);
+    const es = createAgentTaskStream(entityName, taskId, handleEvent, handleError);
     esRef.current = es;
     setConnected(true);
   }, [entityName, taskId, handleEvent, handleError]);
@@ -104,7 +118,7 @@ export const AgentTaskProgress: React.FC<{ taskId: string }> = ({
       }
       setConnected(false);
     };
-  }, [taskId, task?.status, connected, connect]);
+  }, [taskId, task, connected, connect]);
 
   // Scroll to bottom on new messages
   useEffect(() => {
@@ -149,15 +163,7 @@ export const AgentTaskProgress: React.FC<{ taskId: string }> = ({
           {task && (
             <Chip
               label={task.status.toUpperCase()}
-              color={
-                task.status === 'running'
-                  ? 'primary'
-                  : task.status === 'completed'
-                  ? 'primary'
-                  : task.status === 'failed'
-                  ? 'secondary'
-                  : 'default'
-              }
+              color={taskStatusColor(task.status)}
               size="small"
             />
           )}

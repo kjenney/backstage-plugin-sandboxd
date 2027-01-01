@@ -1,15 +1,13 @@
 import React, { useCallback, useState } from 'react';
-import {
-  Card,
-  CardContent,
-  Typography,
-  Button,
-  Box,
-  Tooltip,
-  CircularProgress,
-  Paper,
-  Divider,
-} from '@mui/material';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import Box from '@mui/material/Box';
+import Tooltip from '@mui/material/Tooltip';
+import CircularProgress from '@mui/material/CircularProgress';
+import Paper from '@mui/material/Paper';
+import Divider from '@mui/material/Divider';
 import {
   OpenInNew as OpenInNewIcon,
   FileCopy as CopyIcon,
@@ -261,6 +259,112 @@ export const PreviewIframe: React.FC = () => {
     setIsFullscreen((prev) => !prev);
   }, []);
 
+  /**
+   * Renders the preview body according to load/error/URL state.
+   * Extracted from a nested ternary chain for readability.
+   */
+  const renderPreviewBody = () => {
+    if (previewLoading || appsLoading) {
+      return (
+        <Box
+          display="flex"
+          alignItems="center"
+          justifyContent="center"
+          style={{
+            height: 400,
+            background: '#f5f5f5',
+            borderRadius: 4,
+          }}
+        >
+          <CircularProgress />
+        </Box>
+      );
+    }
+    if (previewError || appsError) {
+      return (
+        <Box
+          style={{
+            height: 400,
+            background: '#ffebee',
+            borderRadius: 4,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 16,
+          }}
+        >
+          <Typography variant="body2" color="error">
+            Error loading preview: {previewError?.message || appsError?.message}
+          </Typography>
+        </Box>
+      );
+    }
+    if (!effectivePreviewUrl) {
+      return (
+        <Box
+          style={{
+            height: 400,
+            background: '#f5f5f5',
+            borderRadius: 4,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexDirection: 'column',
+            gap: 1,
+          }}
+        >
+          <SleepIcon style={{ fontSize: 48, color: '#bdbdbd' }} />
+          <Typography variant="body2" color="textSecondary">
+            No preview available — start the sandbox first
+          </Typography>
+        </Box>
+      );
+    }
+    return (
+      <Box
+        style={{
+          height: 400,
+          borderRadius: 4,
+          overflow: 'hidden',
+          background: isWaking ? '#fff3e0' : '#fff',
+        }}
+      >
+        {isWaking ? (
+          /* Show a temporary loading state while waking */
+          <Box
+            display="flex"
+            alignItems="center"
+            justifyContent="center"
+            style={{ height: 400 }}
+          >
+            <Box display="flex" flexDirection="column" alignItems="center">
+              <WakeIcon style={{ fontSize: 48, color: '#ff9800' }} />
+              <Typography variant="h6" color="textSecondary">
+                Waking up…
+              </Typography>
+              <Typography variant="body2" color="textSecondary">
+                This may take up to 30 seconds
+              </Typography>
+            </Box>
+          </Box>
+        ) : (
+          <iframe
+            src={effectivePreviewUrl}
+            title="Sandbox preview"
+            style={{
+              width: '100%',
+              height: '100%',
+              border: 'none',
+            }}
+            onLoad={handleIframeLoad}
+            onError={handleIframeError}
+            sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+          />
+        )}
+      </Box>
+    );
+  };
+
   // Determine if we should show the wake button
   const shouldShowWake = status === 'sleeping' && !isWaking;
   const shouldShowSleep = status === 'running';
@@ -292,6 +396,7 @@ export const PreviewIframe: React.FC = () => {
           {effectivePreviewUrl ? (
             <iframe
               src={effectivePreviewUrl}
+              title="Sandbox preview"
               style={{
                 width: '100%',
                 height: '100%',
@@ -373,101 +478,7 @@ export const PreviewIframe: React.FC = () => {
         <Divider style={{ margin: '12px 0' }} />
 
         {/* Iframe */}
-        {previewLoading || appsLoading ? (
-          <Box
-            display="flex"
-            alignItems="center"
-            justifyContent="center"
-            style={{
-              height: 400,
-              background: '#f5f5f5',
-              borderRadius: 4,
-            }}
-          >
-            <CircularProgress />
-          </Box>
-        ) : previewError || appsError ? (
-          <Box
-            style={{
-              height: 400,
-              background: '#ffebee',
-              borderRadius: 4,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              padding: 16,
-            }}
-          >
-            <Typography variant="body2" color="error">
-              Error loading preview: {previewError?.message || appsError?.message}
-            </Typography>
-          </Box>
-        ) : effectivePreviewUrl ? (
-          <Box
-            style={{
-              height: 400,
-              borderRadius: 4,
-              overflow: 'hidden',
-              background: isWaking ? '#fff3e0' : '#fff',
-            }}
-          >
-            {isWaking ? (
-              /* Show a temporary loading state while waking */
-              <Box
-                display="flex"
-                alignItems="center"
-                justifyContent="center"
-                style={{ height: 400 }}
-              >
-                <Box
-                   display="flex"
-                   flexDirection="column"
-                   alignItems="center"
-                 >
-                   <WakeIcon
-                     style={{ fontSize: 48, color: '#ff9800' }}
-                   />
-                   <Typography variant="h6" color="textSecondary">
-                     Waking up…
-                   </Typography>
-                   <Typography variant="body2" color="textSecondary">
-                     This may take up to 30 seconds
-                   </Typography>
-                 </Box>
-              </Box>
-            ) : (
-              <iframe
-                src={effectivePreviewUrl}
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  border: 'none',
-                }}
-                onLoad={handleIframeLoad}
-                onError={handleIframeError}
-                sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
-              />
-            )}
-          </Box>
-        ) : (
-          <Box
-            style={{
-              height: 400,
-              background: '#f5f5f5',
-              borderRadius: 4,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexDirection: 'column',
-              gap: 1,
-            }}
-          >
-            <SleepIcon style={{ fontSize: 48, color: '#bdbdbd' }} />
-            <Typography variant="body2" color="textSecondary">
-              No preview available — start the sandbox first
-            </Typography>
-          </Box>
-        )}
+        {renderPreviewBody()}
 
         {/* Error message from iframe */}
         {iframeError && (

@@ -59,4 +59,4 @@ export declare function useUndoAgentTask(): (entityName: string, taskId: string)
  *   - event: 'error'      -> task failed
  *   - event: 'checkpoint' -> checkpoint created (for undo)
  */
-export declare function useAgentTaskStream(entityName: string, taskId: string, onEvent?: (event: AgentTaskEvent) => void, onError?: (error: Error) => void): EventSource | null;
+export declare function createAgentTaskStream(entityName: string, taskId: string, onEvent?: (event: AgentTaskEvent) => void, onError?: (error: Error) => void): EventSource | null;

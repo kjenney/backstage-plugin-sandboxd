@@ -1,5 +1,5 @@
 import React from 'react';
-import { Chip } from '@mui/material';
+import Chip from '@mui/material/Chip';
 import { FiberManualRecord as DotIcon } from '@mui/icons-material';
 import { SandboxStatus } from '../SandboxdApi';
 
@@ -28,7 +28,7 @@ export const AppCardStatus: React.FC<AppCardStatusProps> = ({ status }) => {
         </span>
       }
       style={{
-        backgroundColor: config.color + '22',
+        backgroundColor: `${config.color  }22`,
         border: `1px solid ${config.color}44`,
         color: config.color,
         fontWeight: 500,

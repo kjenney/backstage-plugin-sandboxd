@@ -1,19 +1,17 @@
 import React, { useCallback, useState } from 'react';
-import {
-  Card,
-  CardContent,
-  Typography,
-  Button,
-  Grid,
-  Box,
-  Tooltip,
-  CircularProgress,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogContentText,
-  DialogTitle,
-} from '@mui/material';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import Grid from '@mui/material/Grid';
+import Box from '@mui/material/Box';
+import Tooltip from '@mui/material/Tooltip';
+import CircularProgress from '@mui/material/CircularProgress';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogContentText from '@mui/material/DialogContentText';
+import DialogTitle from '@mui/material/DialogTitle';
 import {
   PlayArrow as PlayIcon,
   Stop as StopIcon,
@@ -92,6 +90,8 @@ export const AppCard: React.FC = () => {
             break;
           case 'wake':
             await wakeApp(entityName);
+            break;
+          default:
             break;
         }
       } catch {
@@ -382,7 +382,6 @@ export const AppCard: React.FC = () => {
             color="secondary"
             variant="contained"
             startIcon={<DestroyIcon />}
-            autoFocus
           >
             Destroy
           </Button>

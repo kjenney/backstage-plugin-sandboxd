@@ -1,5 +1,6 @@
 import React from 'react';
 import { SandboxFileNode } from '../SandboxdApi';
+
 interface FileTreeProps {
     nodes?: SandboxFileNode[];
     selectedPath?: string;

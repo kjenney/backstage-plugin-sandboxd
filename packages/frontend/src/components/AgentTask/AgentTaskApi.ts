@@ -139,16 +139,18 @@ export function useUndoAgentTask() {
  *   - event: 'completed'  -> task finished successfully
  *   - event: 'error'      -> task failed
  *   - event: 'checkpoint' -> checkpoint created (for undo)
+ *
+ * Note: this is a plain factory function, not a React hook — it creates the
+ * EventSource imperatively, so it can be called from event handlers too.
  */
-export function useAgentTaskStream(
+export function createAgentTaskStream(
   entityName: string,
   taskId: string,
   onEvent?: (event: AgentTaskEvent) => void,
   onError?: (error: Error) => void,
 ): EventSource | null {
-  // This hook is meant to be called imperatively from within a component.
-  // The entityName parameter is unused for the SSE endpoint (the stream is by taskId only),
-  // but we keep it for API consistency with the other hooks.
+  // The entityName parameter is unused for the SSE endpoint (the stream is by
+  // taskId only), but we keep it for API consistency with the other helpers.
   void entityName;
 
   const es = new EventSource(
